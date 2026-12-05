@@ -1,0 +1,18 @@
+[tools]
+"aqua:oxc-project/oxc/oxfmt" = "0.81.0"
+editorconfig-checker = "4.0.2"
+hk = "2.15.0"
+jactionlint = "2.7.0"
+"npm:markdownlint-cli" = "0.50.1"
+"npm:renovate" = { version = "45.15.1", trust_policy_excludes = ["@yarnpkg/libzip"] }
+pkl = "0.33.1"
+
+[env]
+# FIXME: remove once https://github.com/jdx/hk/pull/1986 is released
+HK_LIBGIT2 = "0"
+
+[tasks.lint]
+run = "hk check --all"
+
+[tasks.lint-fix]
+run = "hk fix --all"
