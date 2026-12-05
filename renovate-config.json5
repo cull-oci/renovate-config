@@ -1,0 +1,88 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:recommended",
+    "customManagers:dockerfileVersions",
+    "docker:enableMajor",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigestsToSemver",
+    ":configMigration",
+    ":disableRateLimiting",
+    ":semanticCommits",
+  ],
+  customManagers: [
+    {
+      customType: "regex",
+      description: "Update hk schema version in hk.pkl alongside the mise tool",
+      managerFilePatterns: ["/^hk\\.pkl$/"],
+      matchStrings: ["download/v(?<currentValue>[^/]+)/hk@[^#]+#"],
+      depNameTemplate: "hk",
+      packageNameTemplate: "jdx/hk",
+      datasourceTemplate: "github-releases",
+      extractVersionTemplate: "^v(?<version>.+)$",
+      autoReplaceStringTemplate: "download/v{{{newValue}}}/hk@{{{newValue}}}#",
+    },
+  ],
+  minimumReleaseAge: "3 days",
+  minimumReleaseAgeBehaviour: "timestamp-optional",
+  packageRules: [
+    {
+      matchUpdateTypes: ["major", "minor", "patch"],
+      commitMessageExtra: "({{currentVersion}} → {{newVersion}})",
+    },
+    {
+      matchUpdateTypes: ["digest"],
+      commitMessageExtra: "({{currentDigestShort}} → {{newDigestShort}})",
+    },
+    {
+      matchDatasources: ["docker"],
+      semanticCommitScope: "container",
+      commitMessageTopic: "image {{depName}}",
+    },
+    {
+      matchManagers: ["github-actions"],
+      semanticCommitType: "ci",
+      semanticCommitScope: "github-action",
+      commitMessageTopic: "action {{depName}}",
+    },
+    {
+      description: "Strip mise backend and repo prefixes from tool commit topics",
+      matchManagers: ["mise"],
+      semanticCommitScope: "mise",
+      commitMessageTopic: "tool {{replace '^([^:]+:|.*/)' '' depName}}",
+    },
+    {
+      description: "Auto-merge non-major updates to trusted GitHub Actions",
+      matchManagers: ["github-actions"],
+      matchPackageNames: ["actions/**", "github/**", "docker/**", "redhat-actions/**"],
+      matchUpdateTypes: ["minor", "patch"],
+      automerge: true,
+    },
+    {
+      groupName: "hk",
+      matchManagers: ["mise", "custom.regex"],
+      matchDepNames: ["hk"],
+      semanticCommitScope: "mise",
+      group: {
+        commitMessageTopic: "tool hk",
+      },
+    },
+    {
+      // FIXME: Remove once Renovate's mise manager resolves 3-segment aqua packages with version prefixes
+      description: "Resolve aqua:oxc-project/oxc/oxfmt from oxc GitHub releases",
+      matchManagers: ["mise"],
+      matchDepNames: ["aqua:oxc-project/oxc/oxfmt"],
+      overrideDatasource: "github-releases",
+      overridePackageName: "oxc-project/oxc",
+      extractVersion: "^oxfmt_v(?<version>.+)$",
+    },
+    {
+      description: "Update Renovate CLI weekly",
+      extends: ["schedule:weekly"],
+      matchManagers: ["mise"],
+      matchDepNames: ["npm:renovate"],
+    },
+  ],
+  // FIXME: remove once Renovate supports Git SHA256 objects (https://github.com/renovatebot/renovate/pull/48600)
+  platformCommit: "disabled",
+}
