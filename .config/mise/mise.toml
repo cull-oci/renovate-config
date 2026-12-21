@@ -5,7 +5,7 @@ hk = "2.15.0"
 jactionlint = "2.7.0"
 "npm:markdownlint-cli" = "0.50.1"
 "npm:renovate" = { version = "45.15.1", trust_policy_excludes = ["@yarnpkg/libzip"] }
-pkl = "0.33.1"
+pkl = "0.33.2"
 
 [env]
 # FIXME: remove once https://github.com/jdx/hk/pull/1986 is released
