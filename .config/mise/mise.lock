@@ -192,10 +192,10 @@ backend = "npm:markdownlint-cli"
 specifiers = ["0.50.1"]
 
 [[tools."npm:renovate"]]
-version = "45.15.1"
-aube = { path = "locks/npm-renovate/45.15.1~dd67d2de", digest = "sha256:1d09c7ab609332c1f073c8b6a5f42f01e189b354ac498ef3b05948ac7aaaed1f" }
+version = "45.60.0"
+aube = { path = "locks/npm-renovate/45.60.0~dd67d2de", digest = "sha256:d35426c9e38fec2b6024ac08ce6899c3bbfdb4e5140187880765063d4a2b5996" }
 backend = "npm:renovate"
-specifiers = ["45.15.1"]
+specifiers = ["45.60.0"]
 
 [tools."npm:renovate".options]
 trust_policy_excludes = '["@yarnpkg/libzip"]'
